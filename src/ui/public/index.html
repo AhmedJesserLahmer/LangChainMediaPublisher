@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media Agent - Inbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Agent Inbox</h2>
+      </div>
+      <div class="thread-list" id="thread-list">
+        <!-- Thread items will be dynamically injected here -->
+        <div class="loading-state">Loading threads...</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-nav">
+        <h1 id="active-thread-title">Select a thread</h1>
+        <button id="refresh-btn" class="btn btn-secondary">Refresh</button>
+      </header>
+
+      <div class="content-area" id="content-area">
+        <div class="empty-state">
+          <p>Select an interrupted thread from the sidebar to review generated posts.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -19,9 +19,8 @@ This repository contains an 'agent' which can take in a URL, and generate a Twit
   - [Generate Post](#generate-post)
   - [Setup Crons](#setup-crons)
   - [Prebuilt Scripts](#prebuilt-scripts)
-- [Setup Agent Inbox](#setup-agent-inbox)
-  - [Using the deployed inbox](#using-the-deployed-inbox)
-  - [Using the local inbox](#using-the-local-inbox)
+- [Setup Local UI](#setup-local-ui)
+  - [Using the Local UI](#using-the-local-ui)
 - [Customization](#customization)
   - [Prompts](#prompts)
   - [Post Style](#post-style)
@@ -142,10 +141,10 @@ You may also modify this script to pass different URLs to generate posts for oth
 
 This will kick off a new run to generate a post on a [LangChain blog post](https://blog.langchain.dev/customers-appfolio/).
 
-To view the output, either inspect it in LangSmith, or use Agent Inbox.
+To view the output, either inspect it in LangSmith, or use the Local UI.
 
 > [!TIP]
-> Follow these steps to setup & configure the Agent Inbox: [Setup Agent Inbox Guide](#setup-agent-inbox)
+> Follow these steps to setup & configure the Local UI: [Setup Local UI Guide](#setup-local-ui)
 
 # Advanced Setup
 
@@ -340,7 +339,7 @@ yarn generate_post
 
 This will kick off a new run to generate a post on a [LangChain blog post](https://blog.langchain.dev/customers-appfolio/).
 
-To view the output, either inspect it in LangSmith, or use [the Agent Inbox](#setup-agent-inbox).
+To view the output, either inspect it in LangSmith, or use [the Local UI](#setup-local-ui).
 
 You may also modify this script to pass different URLs to generate posts for other content.
 
@@ -366,39 +365,23 @@ This will create a new cron job that will ingest links from Slack into your grap
 
 For more information on all of the prebuilt scripts, see the [`scripts/README.md`](./scripts/README.md) file.
 
-# Setup Agent Inbox
+# Setup Local UI
 
-The Agent Inbox is the easiest way to view interrupted events, and manage accepting, responding, or other allowed actions. To view your events in the inbox, you can either add your graph to the deployed version of the Agent Inbox, or clone & run the Agent Inbox locally.
+The Local UI is the easiest way to view interrupted events, and manage accepting, responding, or other allowed actions locally without any external dependencies.
 
-## Using the deployed inbox
+## Using the Local UI
 
-The Agent Inbox is setup in a way that allows for any graph --local or deployed-- to be added & accessed via the UI.
+To run the Local UI, execute the following command in a new terminal window:
 
-To add your local graph to the inbox, visit the deployed site here: [dev.agentinbox.ai](https://dev.agentinbox.ai/).
+```bash
+yarn start:ui
+```
 
-If it's your first time vising the site, you'll immediately be prompted to add a new graph. Fill out the form with the following values:
+Once the server is running, open your browser and visit [http://localhost:8080](http://localhost:8080).
 
-- Graph ID: `generate_post`
-- Graph API URL: `http://localhost:54367`
-- Name: (optional) `Generate Post (local)`
+If you have a graph that has been invoked and suspended (interrupted for human input), you will see it listed on the sidebar. Select the thread to view the generated post and choose to accept, edit, send a response, or ignore it.
 
-After saving, you should be able to view your graph in the inbox. If you do this after invoking your graph (and waiting for the thread to interrupt), it will automatically fetch the interrupted event.
-
-## Using the local inbox
-
-To run the Agent Inbox locally, follow the setup instructions [here](https://github.com/langchain-ai/agent-inbox/blob/main/README.md).
-
-Once the web server is running, open your browser and visit [http://localhost:3000](http://localhost:3000). This will then prompt you to add your graph to the inbox.
-
-Fill out the form with the following values:
-
-- Graph ID: `generate_post`
-- Graph API URL: `http://localhost:54367`
-- Name: (optional) `Generate Post (local)`
-
-## Using the Agent Inbox with a graph deployed on LangGraph Platform
-
-The Agent Inbox can also be used with graph's deployed in production on LangGraph Platform. To use these graphs, the setup steps are the exact same, with the only difference being the graph API URL should be the URL of the deployed graph, and you're required to set a LangSmith API key. This is required to fetch & invoke the deployed graph. LangSmith API keys are stored in your browser's local storage, and never stored on the server.
+For detailed instructions on testing the UI, please refer to [LOCAL_UI_GUIDE.md](./LOCAL_UI_GUIDE.md).
 
 # Customization
 
